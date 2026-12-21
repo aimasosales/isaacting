@@ -113,6 +113,6 @@ blockquote.pull cite{font-family:var(--mono);font-style:normal;font-size:11px;le
 .flow .node{border:1px solid #2e2a22;border-radius:8px;padding:3px 8px;color:#cfc8ba}
 .flow .ar{color:var(--gold2)}
 .flow .extra{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
-.partner-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:1px solid var(--line);margin-top:28px}
+.partner-photo{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
 .proofshot{margin:24px 0 0}.proofshot img{width:100%;border-radius:12px;border:1px solid var(--line)}
 .proofshot figcaption{font-size:14px;margin-top:8px}
