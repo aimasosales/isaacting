@@ -15,6 +15,6 @@ process:
   - step: "Change 3"
     note: "A before-the-call section: check-ins 48 and 24 hours out, a reminder 5 minutes before, and value assets to raise show-up rates."
   - step: "Change 4"
-    note: "A separate qualifying form, one question per screen, built from the AI Maso guidelines."
+    note: "A separate qualifying form, one question per screen, built from the Aimaso guidelines."
 ---
 Luca had never run a funnel, so I needed him to see one. I asked for a map with almost no words on it, so I could walk him through it live and adapt to what he'd said on earlier calls.

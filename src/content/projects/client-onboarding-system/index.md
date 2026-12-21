@@ -1,6 +1,6 @@
 ---
 title: "Client onboarding system"
-summary: "The onboarding flow I mapped in Miro for every new AI Maso client, from the signed contract to a 20-day launch."
+summary: "The onboarding flow I mapped in Miro for every new Aimaso client, from the signed contract to a 20-day launch."
 status: live
 draft: false
 role: "Designed the flow and run it"

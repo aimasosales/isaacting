@@ -1,10 +1,10 @@
 ---
 title: "Logos Tuition Centre: an Instagram built from scratch"
-summary: "AI Maso built the Instagram for Logos Tuition, a maths and science tuition centre in Singapore, from zero. The first 40 posts reached hundreds of thousands of views, with reels up to 147K."
+summary: "Aimaso built the Instagram for Logos Tuition, a maths and science tuition centre in Singapore, from zero. The first 40 posts reached hundreds of thousands of views, with reels up to 147K."
 date: 2026-05-06
 status: completed
 draft: false
-role: "Content strategy and funnel, as part of the AI Maso team"
+role: "Content strategy and funnel, as part of the Aimaso team"
 client: "Logos Tuition (Singapore)"
 tools: ["Instagram", "ManyChat", "Google Sheets"]
 process:
@@ -34,6 +34,6 @@ outcomes:
   - "Account built from zero to 40 posts"
   - "Reels reaching up to 147K views"
 ---
-Logos Tuition is a maths and science centre in Singapore. When AI Maso took it on, it had no Instagram presence at all. We built the account from scratch: the positioning, the formats, the filming plan and the comment-to-DM funnel behind it.
+Logos Tuition is a maths and science centre in Singapore. When Aimaso took it on, it had no Instagram presence at all. We built the account from scratch: the positioning, the formats, the filming plan and the comment-to-DM funnel behind it.
 
 The first 40 posts reached hundreds of thousands of views. The strongest formats were student quizzes, crash course promos and street interviews.

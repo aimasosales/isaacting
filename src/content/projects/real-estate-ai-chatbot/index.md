@@ -1,6 +1,6 @@
 ---
 title: "AI chatbot for an overseas real estate client"
-summary: "One of AI Maso's first clients: an overseas real estate brand. We ran several calls and tried building an AI chatbot to answer and qualify his leads."
+summary: "One of Aimaso's first clients: an overseas real estate brand. We ran several calls and tried building an AI chatbot to answer and qualify his leads."
 date: 2025-01-15
 status: archived
 draft: false

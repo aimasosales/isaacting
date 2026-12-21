@@ -1,6 +1,6 @@
 ---
 title: "High value leads tracker"
-summary: "An internal lead tracker for AI Maso's outreach: a Tally form feeds Google Sheets, and a dark dashboard shows every lead, how long we've talked and who's due a follow-up."
+summary: "An internal lead tracker for Aimaso's outreach: a Tally form feeds Google Sheets, and a dark dashboard shows every lead, how long we've talked and who's due a follow-up."
 date: 2026-12-13
 status: live
 draft: false

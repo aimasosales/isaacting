@@ -1,6 +1,6 @@
 ---
-title: "Licensing the AI Maso system"
-summary: "In December 2026 we started licensing AI Maso: our SOPs, templates and acquisition system, for other operators to run under our name."
+title: "Licensing the Aimaso system"
+summary: "In December 2026 we started licensing Aimaso: our SOPs, templates and acquisition system, for other operators to run under our name."
 date: 2026-12-20
 status: in-progress
 draft: false
@@ -18,4 +18,4 @@ process:
   - step: "Set the default offer"
     note: "A performance trial: one week to build, 30 days to prove it, nothing paid unless the agreed number of qualified leads arrives."
 ---
-AI Maso builds lead generation and client acquisition systems for high-ticket service businesses. In December 2026 we started licensing that system. Our contracts and licence terms are confidential. If you want to know more about licensing, contact me directly.
+Aimaso builds lead generation and client acquisition systems for high-ticket service businesses. In December 2026 we started licensing that system. Our contracts and licence terms are confidential. If you want to know more about licensing, contact me directly.

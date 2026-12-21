@@ -1,5 +1,5 @@
 ---
-title: "How AI Maso runs: a year of recorded team calls"
+title: "How Aimaso runs: a year of recorded team calls"
 summary: "Over 70 work calls recorded in Fathom from November 2025 to November 2026: team strategy, setter and closer training, client calls and sales calls. This is the timeline of how the agency changed over that year."
 date: 2025-11-12
 status: live
@@ -30,6 +30,6 @@ process:
   - step: "Jun to Sep 2026: new clients"
     note: "Logos Tuition's launch in June, then Luca Bayati's launch in September."
   - step: "Dec 2026: licensing"
-    note: "Started licensing the AI Maso system."
+    note: "Started licensing the Aimaso system."
 ---
 Recording every call in Fathom gave us a record of how the agency actually worked. These are the turning points from that year, taken from the call summaries. Prospect names and private details stay out.
