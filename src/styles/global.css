@@ -116,3 +116,13 @@ blockquote.pull cite{font-family:var(--mono);font-style:normal;font-size:11px;le
 .partner-photo{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
 .proofshot{margin:24px 0 0}.proofshot img{width:100%;border-radius:12px;border:1px solid var(--line)}
 .proofshot figcaption{font-size:14px;margin-top:8px}
+h3.subhead{margin:48px 0 18px}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.creds{grid-template-columns:1fr}}
+.card.cred{display:flex;gap:16px;align-items:flex-start}
+.card.cred .ticon{flex:0 0 auto;width:28px;height:28px;margin-top:2px}
+.card.cred h4{margin:0 0 4px;font-size:16px}
+.certs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;margin-top:18px;align-items:start}
+@media (max-width:860px){.certs{grid-template-columns:1fr}}
+.certs figure{margin:0}.certs img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.certs figcaption{font-size:14px;margin-top:8px}

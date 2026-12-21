@@ -54,8 +54,8 @@
   ],
   "background": [
     "Co-founded Aimaso with Gan Hui Keat around August 2023; first official growth operating client in January 2025.",
-    "At 14, took part in the Taiwan English Conference, an English exchange programme with an audience in Taiwan run through my school, giving five presentations in English between April and June 2023.",
-    "Chess since age 5: on my primary school team at 9, district-level wins across several tournaments from 2018, and a place on the Selangor state team (MSSS).",
+    "At 14, took part in an English conversation exchange between SMJK Katholik PJ and Banqiao Junior High School in New Taipei, Taiwan, giving five presentations in English between April and June 2023.",
+    "Chess since age 5: on my primary school team at 9, district-level wins from 2018, MSSD Petaling Perdana team champion in 2024 and 2026 with team bronze in 2025, and a place on the Selangor state team (MSSS).",
     "Took part in UKM's national GENIUS@Pintar talent search test in February 2023.",
     "School: SMJK Catholic for two years, then SMK Seafield for three. Sitting SPM now.",
     "Learning paid acquisition and licensing from Jeremy Haynes's resource library, which I'm still working through."
@@ -80,11 +80,11 @@
   "notable": [
     {
       "title": "Taiwan English Conference at 14",
-      "text": "An English exchange programme with an audience in Taiwan, run through my school. From April to June 2023 I gave five presentations in English: about myself, Malaysian culture, my school, my free time and Malaysia's environment."
+      "text": "An English conversation exchange between my school, SMJK Katholik PJ, and Banqiao Junior High School in New Taipei, Taiwan. From April to June 2023 I gave five presentations in English: about myself, Malaysian culture, my school, my free time and Malaysia's environment."
     },
     {
-      "title": "Selangor state chess team",
-      "text": "Playing since age 5, on my primary school team at 9, with district-level wins from 2018 and a place on the state team (MSSS)."
+      "title": "District chess team champion, twice",
+      "text": "Team champion at the MSSD Petaling Perdana school chess championship in 2024 and 2026, and team bronze in 2025. Playing since age 5, with a place on the Selangor state team (MSSS)."
     },
     {
       "title": "Co-founded an agency at school",
@@ -211,6 +211,42 @@
       {
         "src": "/aimaso/ai-cfo.jpg",
         "caption": "One of the AI tools on aimaso.com: an AI CFO that runs a business's monthly close, shown here on sample numbers."
+      }
+    ]
+  },
+  "credentials": {
+    "items": [
+      {
+        "title": "AI Fluency: Framework & Foundations",
+        "issuer": "Anthropic",
+        "icon": "anthropic",
+        "date": "Aug 2026"
+      },
+      {
+        "title": "Applied AI Foundations Course",
+        "issuer": "OpenAI",
+        "icon": "openai",
+        "date": "Aug 2026",
+        "href": "https://academy.openai.com/public/certificate/tqlbsouuh1"
+      },
+      {
+        "title": "AI Foundations Certificate",
+        "issuer": "OpenAI",
+        "icon": "openai",
+        "date": "Aug 2026",
+        "href": "https://academy.openai.com/public/certificate/cc0e01qi9y"
+      }
+    ],
+    "certificates": [
+      {
+        "src": "/credentials/mssd-chess-2026.jpg",
+        "alt": "Certificate of achievement: team champion, boys' under-18, MSSD Petaling Perdana chess championship 2026",
+        "caption": "Team champion, boys' under-18, MSSD Petaling Perdana chess championship, 6 to 10 April 2026."
+      },
+      {
+        "src": "/credentials/taiwan-english-2023.jpg",
+        "alt": "Certificate of participation in the SMJK Katholik PJ and Banqiao Junior High School English conversation project, April to June 2023",
+        "caption": "Certificate from SMJK Katholik PJ and Banqiao Junior High School, Taiwan, for the English conversation project, April to June 2023."
       }
     ]
   }

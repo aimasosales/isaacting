@@ -56,6 +56,18 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
             return n.href ? <a class="card notable reveal" href={n.href}>{inner}</a> : <div class="card notable reveal">{inner}</div>;
           })}
         </div>
+        {site.credentials && (<>
+          <h3 class="subhead">Credentials and certificates</h3>
+          <div class="creds">
+            {site.credentials.items.map((c) => {
+              const inner = <><span class="ticon" role="img" aria-label={c.issuer} style={`--i:url(/icons/${c.icon}.svg)`}></span><div><h4>{c.title}</h4><p class="muted" style="margin:0">{c.issuer} · {c.date}</p>{c.href && <span class="more">See the credential ↗</span>}</div></>;
+              return c.href ? <a class="card cred reveal" href={c.href} rel="noopener">{inner}</a> : <div class="card cred reveal">{inner}</div>;
+            })}
+          </div>
+          <div class="certs">
+            {site.credentials.certificates.map((c) => <figure class="reveal"><img src={c.src} alt={c.alt} loading="lazy"><figcaption class="muted">{c.caption}</figcaption></figure>)}
+          </div>
+        </>)}
       </div>
     </section>
   )}
