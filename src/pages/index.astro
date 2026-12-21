@@ -45,6 +45,72 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
   </aside>
   </div></div>
 
+  {site.notable && (
+    <section id="notable">
+      <div class="wrap">
+        <h2>Notable</h2>
+        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">What I've done beyond the numbers: things I've represented, built and started.</p>
+        <div class="grid4">
+          {site.notable.map((n) => {
+            const inner = <><h3>{n.title}</h3><p class="muted" style="margin:0">{n.text}</p>{n.href && <span class="more">See the project →</span>}</>;
+            return n.href ? <a class="card notable reveal" href={n.href}>{inner}</a> : <div class="card notable reveal">{inner}</div>;
+          })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {site.luca && (
+    <section id="luca" class="partner">
+      <div class="wrap">
+        <p class="eyebrow">Partner</p>
+        <h2 class="big">Direct partner of Luca&nbsp;Bayati</h2>
+        <div class="grid2" style="margin-top:28px">
+          <div class="prose">
+            <p class="lede" style="margin-top:0">{site.luca.intro}</p>
+            <ul class="bglist">{site.luca.record.map((r) => <li class="reveal">{r}</li>)}</ul>
+          </div>
+          <div>
+            {site.luca.work.map((w) => {
+              const inner = <><h3>{w.title}</h3><p class="muted" style="margin:0">{w.text}</p>{w.href && <span class="more">See the project →</span>}</>;
+              return w.href ? <a class="card notable reveal" style="margin-bottom:14px" href={w.href}>{inner}</a> : <div class="card notable reveal" style="margin-bottom:14px">{inner}</div>;
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {site.aimaso && (
+    <section id="aimaso">
+      <div class="wrap">
+        <p class="eyebrow">The company</p>
+        <h2 class="big">Aimaso</h2>
+        <blockquote class="pull reveal">
+          <p>“{site.aimaso.quote}”</p>
+          <p class="muted" style="font-size:19px">{site.aimaso.quoteText}</p>
+          <cite>From <a href={site.aimaso.url}>aimaso.com</a></cite>
+        </blockquote>
+        <div class="proofgrid" style="margin:32px 0">
+          {site.aimaso.record.map((r) => <div class="card reveal"><div class="big">{r.number}</div><p style="margin:6px 0 0">{r.label}</p></div>)}
+        </div>
+        <div class="grid2">
+          {site.aimaso.halves.map((h) => (
+            <div class="card reveal"><h3>{h.title}</h3><p class="muted">{h.text}</p><ul class="chips">{h.items.map((i) => <li class="chip">{i}</li>)}</ul></div>
+          ))}
+        </div>
+        {process.env.TEXT_ONLY !== '1' && (
+          <div class="shots">
+            {site.aimaso.shots.map((m) => (
+              <figure class="reveal"><img src={m.src} alt={m.caption} loading="lazy" /><figcaption class="muted">{m.caption}</figcaption></figure>
+            ))}
+          </div>
+        )}
+        <div class="btns" style="margin-top:24px"><a class="btn" href={site.aimaso.url}>Visit aimaso.com ↗</a></div>
+      </div>
+    </section>
+  )}
+
   {proof.length > 0 && (
     <section id="proof">
       <div class="wrap">

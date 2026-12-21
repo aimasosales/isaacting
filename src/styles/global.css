@@ -89,3 +89,27 @@ table.lib td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-alig
 .ticon{display:inline-block;width:22px;height:22px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
 .bglist{margin:0;padding:0;list-style:none}.bglist li{border-bottom:1px solid var(--line);padding:14px 0}.bglist li:first-child{padding-top:0}
 .embed{margin:1.2em 0 1.6em}.embed iframe{display:block;width:100%;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:12px;background:#0a0a0a}.embed .note{margin:.5em 0 0}.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0 0 1.6em}.slides img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line,rgba(127,127,127,.25))}.prose .embed,.prose .slides{max-width:none}
+
+/* Notable, partner and company sections */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1000px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid4{grid-template-columns:1fr}}
+.card.notable{display:block;color:var(--ink);transition:border-color .2s,transform .2s}
+a.card.notable:hover{border-color:var(--gold2);transform:translateY(-3px)}
+.card .more{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+h2.big{font-size:clamp(40px,6vw,76px);max-width:16ch}
+section.partner{background:radial-gradient(90% 70% at 20% 20%,#1a160d,#050505 70%)}
+blockquote.pull{margin:28px 0 0;padding:0 0 0 24px;border-left:2px solid var(--gold2);max-width:62ch}
+blockquote.pull p:first-child{font-family:var(--display);font-style:italic;font-size:clamp(28px,3.4vw,42px);line-height:1.1;margin:0 0 12px}
+blockquote.pull cite{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media (max-width:860px){.shots{grid-template-columns:1fr}}
+.shots figure{margin:0}.shots img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.shots figcaption{font-size:14px;margin-top:8px}
+/* Year-by-year flow on project cards */
+.flow{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:8px}
+.flow li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;line-height:1.35}
+.flow .yr{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#0a0a0a;background:var(--gold);border-radius:999px;padding:2px 9px}
+.flow .node{border:1px solid #2e2a22;border-radius:8px;padding:3px 8px;color:#cfc8ba}
+.flow .ar{color:var(--gold2)}
+.flow .extra{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}

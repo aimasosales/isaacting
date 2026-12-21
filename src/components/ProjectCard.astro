@@ -3,6 +3,21 @@ import Tool from './Tool.astro';
 const { entry } = Astro.props;
 const d = entry.data;
 const year = d.date ? d.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : 'Ongoing';
+// Year-by-year flow: each step's year comes from a date in its text, or carries on from the step before.
+const firstYear = d.process.map((s) => s.step.match(/\b(20\d\d)\b/)?.[1]).find(Boolean);
+let cur = d.date ? String(d.date.getFullYear()) : firstYear;
+const byYear = new Map();
+for (const s of d.process) {
+  const y = s.step.match(/\b(20\d\d)\b/)?.[1];
+  if (y) cur = y;
+  if (!cur) continue;
+  let label = s.step.replace(/^Timeline:\s*[A-Za-z]+\s+20\d\d,\s*/, '').replace(/^[^:]*\b20\d\d\b[^:]*:\s*/, '');
+  label = label.charAt(0).toUpperCase() + label.slice(1);
+  if (label.length > 42) label = label.slice(0, 40).replace(/\s+\S*$/, '') + '…';
+  if (!byYear.has(cur)) byYear.set(cur, []);
+  byYear.get(cur).push(label);
+}
+const flow = [...byYear.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 ---
 <a class="pcard reveal" href={`/projects/${entry.id}/`}>
   <div class="thumb">{d.cover && process.env.TEXT_ONLY !== '1' ? <img src={d.cover} alt={`${d.title} preview`} loading="lazy" /> : <span>{d.title}</span>}</div>
@@ -16,6 +31,13 @@ const year = d.date ? d.date.toLocaleDateString('en-GB', { month: 'short', year:
     </div>
     <h3>{d.title}</h3>
     <p class="muted" style="margin:0 0 14px">{d.summary}</p>
+    {flow.length > 0 && (
+      <ol class="flow" aria-label="What was done, by year">
+        {flow.map(([y, steps]) => (
+          <li><span class="yr">{y}</span>{steps.slice(0, 3).map((t, i) => <>{i > 0 && <span class="ar" aria-hidden="true">→</span>}<span class="node">{t}</span></>)}{steps.length > 3 && <span class="extra">+{steps.length - 3} more</span>}</li>
+        ))}
+      </ol>
+    )}
     <ul class="chips tools">{d.tools.slice(0, 6).map((t) => <Tool name={t} />)}</ul>
   </div>
 </a>

@@ -3,7 +3,7 @@
   "fullName": "Isaac Ting Wei Jian",
   "url": "https://isaacting.vercel.app",
   "jobTitle": "Growth Operator",
-  "headline": "I scale personal brands from the back end: sales teams, funnels and the systems behind them. 528 applications through 8 funnels I've helped build or run since April 2025.",
+  "headline": "I build the back end of personal brands: sales teams, funnels and AI tools. Co-founder of Aimaso, and a direct partner of Luca Bayati.",
   "location": "Malaysia",
   "intro": [
     "I'm Isaac Ting Wei Jian, co-founder of Aimaso, a growth operating agency in Malaysia. I take personal brands and scale them, mostly from the back end: sales teams, funnels and the systems that keep them running. I've been on hundreds of recorded sales calls, and I give clients feedback on their content's messaging and positioning.",
@@ -13,7 +13,7 @@
   ],
   "clientTypes": [
     "Co-founder, Aimaso",
-    "Luca Bayati, CrossFire world runner-up and five-time European champion",
+    "Direct partner of Luca Bayati",
     "Millionaire traders",
     "Azhar, top Malay real estate brand"
   ],
@@ -76,5 +76,126 @@
       "src": "/projects/background/chess-com-2023.webp",
       "caption": "A chess.com game in February 2023, rated 1470."
     }
-  ]
+  ],
+  "notable": [
+    {
+      "title": "Represented Malaysia at 14",
+      "text": "Selected for the Taiwan English Conference, an international conference, where I gave four presentations in English (2023)."
+    },
+    {
+      "title": "Selangor state chess team",
+      "text": "Playing since age 5, on my primary school team at 9, with district-level wins from 2018 and a place on the state team (MSSS)."
+    },
+    {
+      "title": "Co-founded an agency at school",
+      "text": "Started Aimaso with Gan Hui Keat in August 2023, while still at secondary school. It now licenses its system to other operators."
+    },
+    {
+      "title": "Built and pitched an AI app solo",
+      "text": "Built the YouTube Content Type Auditor on Gemini for a LabLab hackathon and pitched it to the judges in May 2026.",
+      "href": "/projects/youtube-content-type-auditor/"
+    },
+    {
+      "title": "Defining a new field",
+      "text": "Writing a formal definition of growth operating: a manifesto in May 2026, then version 1.0 in December 2026.",
+      "href": "/projects/growth-operating-definition/"
+    },
+    {
+      "title": "An Instagram from zero",
+      "text": "Built a Singapore tuition centre's Instagram from nothing. Its first 40 posts reached hundreds of thousands of views, with reels up to 147K.",
+      "href": "/projects/logos-tuition-centre/"
+    },
+    {
+      "title": "300 members in four days",
+      "text": "Launched a free Discord community for a clothing reseller with Gan Hui Keat. It reached 405 members by 12 April 2025.",
+      "href": "/projects/reselling-community-launch/"
+    },
+    {
+      "title": "Founders from about 15 countries",
+      "text": "Designed and built the site for Luca Bayati's invite-only Shanghai gathering, which drew 41 applicants from about 15 countries.",
+      "href": "/projects/dynasty-circle/"
+    }
+  ],
+  "luca": {
+    "intro": "Aimaso is a direct partner of Luca Bayati and his private founders' network, Dynasty Circle. Luca leads the content and the personal brand. I run the back end: the sites, funnels, setters and lead tracking behind his offers.",
+    "record": [
+      "Five-time European champion in CrossFire, the shooter game, and second in the world with his team at the 2016 world finals.",
+      "The first European invited to play in China's pro league. He moved to China at 19 and spent three years in and around Shanghai.",
+      "Has built an audience three times: 100,000 followers in gaming over four years, 100,000 in the Chinese market in four months, and over 30,000 founders, investors and business owners in twelve months."
+    ],
+    "work": [
+      {
+        "title": "Dynasty Circle site",
+        "text": "The invite-only scroll site for his Shanghai gathering: 41 applicants from about 15 countries.",
+        "href": "/projects/dynasty-circle/"
+      },
+      {
+        "title": "328 leads in 30 days",
+        "text": "From one Instagram account, 17 September to 17 October 2026: 46 qualified and 13 booked calls."
+      },
+      {
+        "title": "Growth operations",
+        "text": "Setter guides, funnel maps, the webinar site, East Asia Network pages and the lead tracker.",
+        "href": "/projects/luca-growth-operations/"
+      }
+    ]
+  },
+  "aimaso": {
+    "url": "https://aimaso.com",
+    "quote": "AI is leaving slow businesses behind.",
+    "quoteText": "Our team brings the right people in with content and ads, and our AI turns them into booked calls.",
+    "halves": [
+      {
+        "title": "Front end: our people",
+        "text": "We film a client's work in person and turn it into content that brings the right enquiries in.",
+        "items": [
+          "Talents",
+          "Filmers",
+          "Editors"
+        ]
+      },
+      {
+        "title": "Back end: our AI",
+        "text": "Every enquiry is answered, qualified and booked in seconds, then followed up until it closes.",
+        "items": [
+          "Replies",
+          "Qualifies",
+          "Books",
+          "Reports"
+        ]
+      }
+    ],
+    "record": [
+      {
+        "number": "< 30s",
+        "label": "to reply to every lead, at any hour"
+      },
+      {
+        "number": "328",
+        "label": "leads in 30 days for Dynasty Circle"
+      },
+      {
+        "number": "10 to 15",
+        "label": "qualified leads a month per client, or the client doesn't pay"
+      },
+      {
+        "number": "5",
+        "label": "markets, each with its own system"
+      }
+    ],
+    "shots": [
+      {
+        "src": "/aimaso/dynasty-circle-pipeline.jpg",
+        "caption": "Dynasty Circle's pipeline from 17 September to 17 October 2026: 328 new leads, 210 in contact, 46 qualified and 13 booked calls."
+      },
+      {
+        "src": "/aimaso/curly-heaven-sg.jpg",
+        "caption": "Curly Heaven SG, a curly hair specialist booked online, one of the client sites on aimaso.com."
+      },
+      {
+        "src": "/aimaso/ai-cfo.jpg",
+        "caption": "One of the AI tools on aimaso.com: an AI CFO that runs a business's monthly close, shown here on sample numbers."
+      }
+    ]
+  }
 }
