@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { render } from 'astro:content';
+import Tool from '../../components/Tool.astro';
+import { getProjects } from '../../lib';
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const textOnly = process.env.TEXT_ONLY === '1';
+const showPrivate = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+const d = entry.data;
+const { Content } = await render(entry);
+const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Ongoing';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  ...(d.date ? { dateCreated: d.date.toISOString().slice(0, 10) } : {}),
+  creator: { '@type': 'Person', name: site.fullName, url: site.url },
+  ...(d.liveUrl ? { url: d.liveUrl } : {}),
+};
+---
+<Base title={d.title} description={d.summary} image={d.cover} jsonLd={jsonLd} noindex={d.draft}>
+  <div class="band"><div class="wrap hero" style="padding-bottom:48px">
+    <p class="eyebrow"><a href="/#work" style="text-decoration:none">← All work</a> · {date}</p>
+    <h1 style="max-width:20ch">{d.title}</h1>
+    <p class="lede">{d.summary}</p>
+    <div class="meta" style="font-size:14px">
+      {d.status === 'live' && <span class="badge live">Live</span>}
+      {d.status === 'completed' && <span class="badge">Completed</span>}
+      {d.draft && <span class="badge draft">Draft, not public</span>}
+      {d.role && <span>Role: {d.role}</span>}
+      {d.client && <span>Client: {d.client}</span>}
+    </div>
+    {d.liveUrl && <div class="btns" style="margin-top:20px"><a class="btn primary" href={d.liveUrl}>Visit the live site ↗</a></div>}
+  </div></div>
+  {d.cover && !textOnly && <div class="wrap" style="margin-top:32px"><img src={d.cover} alt={`${d.title} screenshot`} /></div>}
+
+  {d.recording && !textOnly && (
+    <section>
+      <div class="wrap grid2">
+        <h2>Recorded walkthrough</h2>
+        <div>
+          <video src={d.recording} poster={d.cover} controls muted playsinline preload="metadata" style="width:100%"></video>
+          <p class="muted" style="font-size:14px;margin-top:10px">Captured from the live site so this record stays even if the link changes. <a href={d.recording} download>Download the video</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <div class="wrap grid2">
+      <h2>The story</h2>
+      <div class="prose"><Content /></div>
+    </div>
+  </section>
+
+  {d.process.length > 0 && (
+    <section>
+      <div class="wrap grid2">
+        <h2>How it was built</h2>
+        <ol class="timeline">
+          {d.process.map((s) => (
+            <li class="reveal">
+              <h3>{s.step}</h3>
+              {s.tool && <ul class="chips tools" style="margin-top:6px">{s.tool.split(',').map((t) => <Tool name={t.trim()} />)}</ul>}
+              {s.note && <p class="muted" style="margin:8px 0 0">{s.note}</p>}
+              {s.media && !textOnly && (s.media.endsWith('.mp4') || s.media.endsWith('.webm')
+                ? <video src={s.media} controls muted playsinline style="margin-top:12px" />
+                : <img src={s.media} alt={s.step} loading="lazy" style="margin-top:12px" />)}
+              <span class="arrow" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {d.inspiration.length > 0 && (
+    <section>
+      <div class="wrap grid2">
+        <h2>References studied</h2>
+        <div>
+          {d.inspiration.map((i) => (
+            <div class="card" style="margin-bottom:14px">
+              <h3>{i.url ? <a href={i.url} rel="nofollow noopener">{i.name}</a> : i.name}</h3>
+              {i.note && <p class="muted" style="margin:0">{i.note}</p>}
+              {i.media && !i.showMediaPublicly && showPrivate && <p class="note" style="margin:12px 0 0">Private snapshot: only you see this until you choose to show it.</p>}
+              {i.media && (i.showMediaPublicly || showPrivate) && (i.media.endsWith('.mp4') || i.media.endsWith('.webm')
+                ? <video src={i.media} controls muted playsinline style="margin-top:12px" />
+                : <img src={i.media} alt={`${i.name} reference`} loading="lazy" style="margin-top:12px" />)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(d.tools.length > 0 || d.outcomes.length > 0) && (
+    <section>
+      <div class="wrap grid2">
+        <h2>Tools and results</h2>
+        <div>
+          <ul class="chips tools" style="margin-bottom:20px">{d.tools.map((t) => <Tool name={t} />)}</ul>
+          {d.outcomes.length > 0 && <ul>{d.outcomes.map((o) => <li>{o}</li>)}</ul>}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {d.links.length > 0 && (
+    <section>
+      <div class="wrap grid2">
+        <h2>Links</h2>
+        <ul class="chips">{d.links.map((l) => <li class="chip"><a href={l.url}>{l.label}{l.kind !== "other" && ` (${l.kind})`}</a></li>)}</ul>
+      </div>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,7 @@
+node_modules
+dist
+.astro
+.DS_Store
+
+# Private reference snapshots, never public
+public/projects/*/inspiration/

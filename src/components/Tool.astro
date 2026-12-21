@@ -1,0 +1,15 @@
+---
+// Shows a tool as its logo (Simple Icons, tinted with the site's colours), or as a text chip when no logo exists.
+const { name } = Astro.props;
+const map: Record<string, string> = {
+  'Vercel': 'vercel', 'Claude': 'claude', 'Claude Design': 'claude', 'Next.js': 'nextjs', 'Python': 'python',
+  'Supabase': 'supabase', 'YouTube': 'youtube', 'Instagram': 'instagram', 'WhatsApp': 'whatsapp',
+  'Typeform': 'typeform', 'Calendly': 'calendly', 'Telegram': 'telegram', 'Substack': 'substack', 'Miro': 'miro', 'Google Forms': 'googleforms', 'Google Sheets': 'googlesheets', 'Meta Ads': 'meta', 'Gemini': 'googlegemini',
+};
+const file = map[name];
+---
+{file ? (
+  <li class="tool" title={name}><span class="ticon" role="img" aria-label={name} style={`--i:url(/icons/${file}.svg)`}></span>{name === 'Claude Design' && <span class="tool-sub">Design</span>}</li>
+) : (
+  <li class="chip">{name}</li>
+)}

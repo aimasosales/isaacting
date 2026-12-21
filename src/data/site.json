@@ -1,0 +1,80 @@
+{
+  "name": "Isaac",
+  "fullName": "Isaac Ting Wei Jian",
+  "url": "https://isaacting.vercel.app",
+  "jobTitle": "Growth Operator",
+  "headline": "I scale personal brands from the back end: sales teams, funnels and the systems behind them. 528 applications through 8 funnels I've helped build or run since April 2025.",
+  "location": "Malaysia",
+  "intro": [
+    "I'm Isaac Ting Wei Jian, co-founder of AI Maso, a growth operating agency in Malaysia. I take personal brands and scale them, mostly from the back end: sales teams, funnels and the systems that keep them running. I've been on hundreds of recorded sales calls, and I give clients feedback on their content's messaging and positioning.",
+    "I started AI Maso with Gan Hui Keat around August 2023. Cold outreach was hard at first, so we improvised: early clients came from ticket reselling and Depop reselling, plus an overseas real estate client we tried building an AI chatbot for. Our first official growth operating client signed in January 2025.",
+    "Our main case studies are The Luxe Trader and Emmanuel's ticket reselling brand. We also partner with Luca Bayati, a world champion CrossFit Games athlete, on a joint operation and offer, with Luca leading content and personal brand.",
+    "AI is my main interest, so I build with it every day. This site is my running record: every project I finish is logged with the live link, how I built it and what I learned."
+  ],
+  "clientTypes": [
+    "Co-founder, AI Maso",
+    "Luca Bayati, CrossFit Games world champion",
+    "Millionaire traders",
+    "Azhar, top Malay real estate brand"
+  ],
+  "links": {
+    "substack": "https://substack.com/@isaactingweijian",
+    "linkedin": "",
+    "x": "",
+    "instagram": "https://www.instagram.com/isaaacting/",
+    "github": "",
+    "email": "isaacting07@gmail.com"
+  },
+  "roleIntro": "Gan Hui Keat leads client relations and takes the first call with every new client. I take the second call, on fulfilment, and from there I make sure the systems are in place and the work gets implemented.",
+  "role": [
+    {
+      "title": "Sales",
+      "text": "I've been on almost all of Emmanuel's and Ryan's sales calls and closed many of them. I prepare the sales call slides, train setters and closers on new offers, and track their performance."
+    },
+    {
+      "title": "Onboarding",
+      "text": "Every new client gets a document with all their information and prompts. I interview them on a recorded call, run the recording through AI and work from there, with one central page for every link and asset."
+    },
+    {
+      "title": "Funnels and content",
+      "text": "I organise a client's material into funnels, like 21-day sequences across YouTube and Instagram stories, and write the Instagram story and email sequences, reviewing AI drafts against copywriting I source."
+    },
+    {
+      "title": "Sites and forms",
+      "text": "I build sites with AI, adapting components from places like 21st.dev, host them on Vercel and connect Supabase. I set up Google Forms and Tally forms linked to spreadsheets, and implement sites and sequences in GoHighLevel."
+    },
+    {
+      "title": "Leads and setters",
+      "text": "I review form submissions and pass them to the setters, and I built internal software to upload and track leads. Most client communication runs through WhatsApp."
+    },
+    {
+      "title": "DM setting",
+      "text": "I started out as a DM setter, messaging prospects and managing the company account. Now I write the DM scripts and build the automations, first in ManyChat and now in Mochi."
+    }
+  ],
+  "background": [
+    "Co-founded AI Maso with Gan Hui Keat around August 2023; first official growth operating client in January 2025.",
+    "Selected at 14 to represent Malaysia at the Taiwan English Conference, an international conference, where I gave four presentations in English (2023).",
+    "Chess since age 5: on my primary school team at 9, district-level wins across several tournaments from 2018, and a place on the Selangor state team (MSSS).",
+    "Took part in UKM's national GENIUS@Pintar talent search test in February 2023.",
+    "School: SMJK Catholic for two years, then SMK Seafield for three. Sitting SPM now.",
+    "Learning paid acquisition and licensing from Jeremy Haynes's resource library, which I'm still working through."
+  ],
+  "extraTools": [
+    "GoHighLevel",
+    "Tally",
+    "Google Forms",
+    "Google Sheets",
+    "ManyChat",
+    "Mochi",
+    "Miro",
+    "WhatsApp",
+    "Supabase"
+  ],
+  "backgroundMedia": [
+    {
+      "src": "/projects/background/chess-com-2023.webp",
+      "caption": "A chess.com game in February 2023, rated 1470."
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Tool from '../components/Tool.astro';
+import site from '../data/site.json';
+import { getProjects } from '../lib';
+const projects = await getProjects();
+const live = projects.filter((p) => !p.data.draft);
+const tools = [...new Set([...projects.flatMap((p) => p.data.tools), ...(site.extraTools ?? [])])];
+const L = site.links;
+import { getCollection } from 'astro:content';
+const showDraftsP = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.show)).sort((a, b) => a.id.localeCompare(b.id));
+---
+<Base>
+  <div class="band"><div class="wrap hero herogrid"><div>
+    <p class="eyebrow">{site.jobTitle} · {site.location}</p>
+    <h1>{site.fullName}</h1>
+    <p class="lede">{site.headline}</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See the {live.length} projects</a>
+      {L.substack && <a class="btn" href={L.substack} rel="me">Read my Substack</a>}
+      {L.email && <a class="btn" href={`mailto:${L.email}`}>Email me</a>}
+    </div>
+    <div class="stat-row">
+      <span class="chip">{live.length} shipped project{live.length === 1 ? '' : 's'} logged</span>
+      {site.clientTypes.map((c) => <span class="chip">{c}</span>)}
+    </div>
+  </div>
+  <aside class="pass" aria-label="Latest proof">
+    <div class="main">
+      <div class="lab">Passenger</div>
+      <div class="who">{site.fullName}</div>
+      <div class="lab">Proof log · newest first</div>
+      <ol>
+        {projects.slice(0, 4).map((p) => (
+          <li>
+            <time datetime={p.data.date?.toISOString().slice(0,10)}>{p.data.date ? p.data.date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }).toUpperCase() : 'NOW'}</time>
+            <a href={`/projects/${p.id}/`}>{p.data.title}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="stub"><div class="lab">Logged</div><b>{live.length}</b><div class="barcode" aria-hidden="true"></div></div>
+  </aside>
+  </div></div>
+
+  {proof.length > 0 && (
+    <section id="proof">
+      <div class="wrap">
+        <h2>Proof in numbers</h2>
+        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">Counted from the application sheets, pipelines and docs behind my work. Totals only: no names or contact details.</p>
+        <div class="proofgrid">
+          {proof.map((p) => (
+            <div class="card reveal"><div class="big">{p.data.number}</div><p style="margin:6px 0 8px">{p.data.label}</p>{p.data.when && <div class="label muted">{p.data.when}</div>}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="about">
+    <div class="wrap grid2">
+      <h2>About</h2>
+      <div class="prose">
+        {site.intro.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="role">
+    <div class="wrap">
+      <h2>My role</h2>
+      <p class="muted" style="margin:-8px 0 28px;max-width:62ch">{site.roleIntro}</p>
+      <div class="grid3">
+        {site.role.map((f, n) => (
+          <div class="card reveal"><div class="num">0{n + 1}</div><h3>{f.title}</h3><p class="muted" style="margin:0">{f.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap grid2">
+      <h2>Background</h2>
+      <div>
+        <ul class="bglist">{site.background.map((b) => <li class="reveal">{b}</li>)}</ul>
+        {(process.env.TEXT_ONLY === '1' ? [] : site.backgroundMedia ?? []).map((m) => (
+          <figure style="margin:20px 0 0"><img src={m.src} alt={m.caption} loading="lazy" style="width:100%;border-radius:10px" /><figcaption class="muted" style="font-size:14px;margin-top:8px">{m.caption}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Proof of work</h2>
+      <p class="muted" style="margin:-8px 0 28px;max-width:60ch">Each project is logged when it ships: the live link, how it was built, the tools and references behind it.</p>
+      <div class="projects">{projects.map((p) => <ProjectCard entry={p} />)}</div>
+    </div>
+  </section>
+
+  {tools.length > 0 && (
+    <section>
+      <div class="wrap grid2">
+        <h2>Tools I build with</h2>
+        <ul class="chips tools">{tools.map((t) => <Tool name={t} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section id="contact">
+    <div class="wrap grid2">
+      <h2>Contact</h2>
+      <div>
+        <p class="muted">The best way to reach me:</p>
+        <ul class="chips">
+          {Object.entries(L).filter(([, v]) => v).map(([k, v]) => (
+            <li class="chip"><a href={k === 'email' ? `mailto:${v}` : v} rel="me">{k === 'email' ? v : k === 'instagram' ? '@' + v.split('/').filter(Boolean).pop() : k.charAt(0).toUpperCase() + k.slice(1)}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

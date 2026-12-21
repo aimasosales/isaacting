@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import sample from '../data/docs.sample.json';
+// Only metadata is ever stored here (title, dates, counts, headings). Never file contents.
+const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
+const real = (await getCollection('library', ({ data }) => showDrafts || data.show)).map((e) => e.data);
+const isSample = real.length === 0 && showDrafts;
+const docs = (real.length ? real : isSample ? sample : []).slice().sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+const totalWords = docs.reduce((n, d) => n + (d.words || 0), 0);
+const fmt = (n) => n.toLocaleString('en-US');
+---
+<Base title="Work library" description="An index of the working documents, plans and boards behind my projects. Titles and outlines only; contents stay private." noindex={docs.length === 0}>
+  <div class="band"><div class="wrap hero" style="padding-bottom:48px">
+    <p class="eyebrow"><a href="/" style="text-decoration:none">← Home</a></p>
+    <h1 style="max-width:18ch">Work library</h1>
+    <p class="lede">The plans, reports and boards behind my projects. You can see what exists and how it's organised; the contents stay with my clients.</p>
+    <div class="stat-row">
+      <span class="chip">{docs.length} files</span>
+      <span class="chip">{fmt(totalWords)} words written</span>
+    </div>
+  </div></div>
+  <section>
+    <div class="wrap">
+      {isSample && <p class="note">Sample rows for the preview. Real rows appear once you pick which work files to show.</p>}
+      {showDrafts && !isSample && <p class="note">Preview: every candidate file is listed. Only the ones you approve go public.</p>}
+      <div class="scroll">
+        <table class="lib">
+          <thead><tr><th>File</th><th>Created</th><th>Words</th><th>Characters</th><th>Size</th><th>Sections</th></tr></thead>
+          <tbody>
+            {docs.map((d) => (
+              <tr>
+                <td><strong>{d.title}</strong><div class="muted" style="font-size:13px">{d.type}</div></td>
+                <td>{d.created ? new Date(d.created + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '–'}</td>
+                <td>{d.words ? fmt(d.words) : '–'}</td>
+                <td>{d.characters ? fmt(d.characters) : '–'}</td>
+                <td>{d.sizeKB ? `${d.sizeKB} KB` : '–'}</td>
+                <td><ul class="chips">{d.headings.map((h) => <li class="chip">{h}</li>)}</ul></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Base>

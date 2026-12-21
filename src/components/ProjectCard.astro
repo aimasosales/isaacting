@@ -1,0 +1,21 @@
+---
+import Tool from './Tool.astro';
+const { entry } = Astro.props;
+const d = entry.data;
+const year = d.date ? d.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : 'Ongoing';
+---
+<a class="pcard reveal" href={`/projects/${entry.id}/`}>
+  <div class="thumb">{d.cover && process.env.TEXT_ONLY !== '1' ? <img src={d.cover} alt={`${d.title} preview`} loading="lazy" /> : <span>{d.title}</span>}</div>
+  <div class="body">
+    <div class="meta">
+      <span>{year}</span>
+      {d.status === 'live' && <span class="badge live">Live</span>}
+      {d.status === 'in-progress' && <span class="badge">In progress</span>}
+      {d.status === 'completed' && <span class="badge">Completed</span>}
+      {d.draft && <span class="badge draft">Draft, not public</span>}
+    </div>
+    <h3>{d.title}</h3>
+    <p class="muted" style="margin:0 0 14px">{d.summary}</p>
+    <ul class="chips tools">{d.tools.slice(0, 6).map((t) => <Tool name={t} />)}</ul>
+  </div>
+</a>
