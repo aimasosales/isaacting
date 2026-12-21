@@ -71,12 +71,7 @@
     "WhatsApp",
     "Supabase"
   ],
-  "backgroundMedia": [
-    {
-      "src": "/projects/background/chess-com-2023.webp",
-      "caption": "A chess.com game in February 2023, rated 1470."
-    }
-  ],
+  "backgroundMedia": [],
   "notable": [
     {
       "title": "Taiwan English Conference at 14",
