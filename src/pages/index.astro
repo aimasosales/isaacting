@@ -70,19 +70,16 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
           <div class="prose">
             <p class="lede" style="margin-top:0">{site.luca.intro}</p>
             <ul class="bglist">{site.luca.record.map((r) => <li class="reveal">{r}</li>)}</ul>
+            {site.luca.proof?.[0] && <figure class="proofshot reveal"><img src={site.luca.proof[0].src} alt={site.luca.proof[0].alt} loading="lazy"><figcaption class="muted">{site.luca.proof[0].caption}</figcaption></figure>}
           </div>
           <div>
             {site.luca.work.map((w) => {
               const inner = <><h3>{w.title}</h3><p class="muted" style="margin:0">{w.text}</p>{w.href && <span class="more">See the project →</span>}</>;
               return w.href ? <a class="card notable reveal" style="margin-bottom:14px" href={w.href}>{inner}</a> : <div class="card notable reveal" style="margin-bottom:14px">{inner}</div>;
             })}
+            {site.luca.proof?.[1] && <figure class="proofshot reveal"><img src={site.luca.proof[1].src} alt={site.luca.proof[1].alt} loading="lazy"><figcaption class="muted">{site.luca.proof[1].caption}</figcaption></figure>}
           </div>
         </div>
-        {site.luca.proof && (
-          <div class="shots two">
-            {site.luca.proof.map((p) => <figure class="reveal"><img src={p.src} alt={p.alt} loading="lazy"><figcaption class="muted">{p.caption}</figcaption></figure>)}
-          </div>
-        )}
       </div>
     </section>
   )}
