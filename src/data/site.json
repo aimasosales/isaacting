@@ -121,7 +121,7 @@
     "record": [
       "Five-time European champion in CrossFire, the shooter game, and second in the world with his team at the 2016 world finals.",
       "The first European invited to play in China's pro league. He moved to China at 19 and spent three years in and around Shanghai.",
-      "Has built an audience three times: 100,000 followers in gaming over four years, 100,000 in the Chinese market in four months, and over 30,000 founders, investors and business owners in twelve months."
+      "Has built an audience three times: 400,000 followers in gaming over four years, 100,000 in the Chinese market in four months, and over 30,000 founders, investors and business owners in twelve months."
     ],
     "work": [
       {
@@ -137,6 +137,22 @@
         "title": "Growth operations",
         "text": "Setter guides, funnel maps, the webinar site, East Asia Network pages and the lead tracker.",
         "href": "/projects/luca-growth-operations/"
+      }
+    ],
+    "photo": {
+      "src": "/luca/luca-dubai.jpg",
+      "alt": "Luca Bayati working at a laptop by a window at sunset"
+    },
+    "proof": [
+      {
+        "src": "/luca/luca-instagram.jpg",
+        "alt": "Luca Bayati's verified Instagram profile, bayatiluca, with 39.8K followers",
+        "caption": "His verified Instagram, @bayatiluca: 39.8K followers."
+      },
+      {
+        "src": "/luca/luca-three-brands.jpg",
+        "alt": "Three of Luca Bayati's profiles: 402K followers in gaming, 101.1K in China, 31.9K founders",
+        "caption": "Three brands, three markets: 400K in gaming in four years, 100K in China in four months, 30K founders in twelve months."
       }
     ]
   },

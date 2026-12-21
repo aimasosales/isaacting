@@ -65,6 +65,7 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
       <div class="wrap">
         <p class="eyebrow">Partner</p>
         <h2 class="big">Direct partner of Luca&nbsp;Bayati</h2>
+        {site.luca.photo && <img class="partner-photo reveal" src={site.luca.photo.src} alt={site.luca.photo.alt} loading="lazy">}
         <div class="grid2" style="margin-top:28px">
           <div class="prose">
             <p class="lede" style="margin-top:0">{site.luca.intro}</p>
@@ -77,6 +78,11 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
             })}
           </div>
         </div>
+        {site.luca.proof && (
+          <div class="shots two">
+            {site.luca.proof.map((p) => <figure class="reveal"><img src={p.src} alt={p.alt} loading="lazy"><figcaption class="muted">{p.caption}</figcaption></figure>)}
+          </div>
+        )}
       </div>
     </section>
   )}
