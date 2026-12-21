@@ -55,7 +55,7 @@
   "background": [
     "Co-founded Aimaso with Gan Hui Keat around August 2023; first official growth operating client in January 2025.",
     "At 14, took part in an English conversation exchange between SMJK Katholik PJ and Banqiao Junior High School in New Taipei, Taiwan, giving five presentations in English between April and June 2023.",
-    "Chess since age 5: on my primary school team at 9, district-level wins from 2018, MSSD Petaling Perdana team champion in 2024 and 2026 with team bronze in 2025, and a place on the Selangor state team (MSSS).",
+    "Chess since age 5: on my primary school team at 9, district-level wins from 2018, MSSD Petaling Perdana team champion in 2024 and 2026 with team bronze in 2025, and a place on the Selangor state team (MSSS), and a Chess.com rapid rating of 1833 (peak 1862), in the top 0.6% of players.",
     "Took part in UKM's national GENIUS@Pintar talent search test in February 2023.",
     "School: SMJK Catholic for two years, then SMK Seafield for three. Sitting SPM now.",
     "Learning paid acquisition and licensing from Jeremy Haynes's resource library, which I'm still working through."
@@ -84,7 +84,7 @@
     },
     {
       "title": "District chess team champion, twice",
-      "text": "Team champion at the MSSD Petaling Perdana school chess championship in 2024 and 2026, and team bronze in 2025. Playing since age 5, with a place on the Selangor state team (MSSS)."
+      "text": "Team champion at the MSSD Petaling Perdana school chess championship in 2024 and 2026, and team bronze in 2025. Top 0.6% of rapid players on Chess.com, rated 1833 with a peak of 1862. Playing since age 5, with a place on the Selangor state team (MSSS)."
     },
     {
       "title": "Co-founded an agency at school",
@@ -247,6 +247,11 @@
         "src": "/credentials/taiwan-english-2023.jpg",
         "alt": "Certificate of participation in the SMJK Katholik PJ and Banqiao Junior High School English conversation project, April to June 2023",
         "caption": "Certificate from SMJK Katholik PJ and Banqiao Junior High School, Taiwan, for the English conversation project, April to June 2023."
+      },
+      {
+        "src": "/credentials/chesscom-rapid.jpg",
+        "alt": "Chess.com rapid stats: rating 1833, highest 1862, 99.4th percentile, 878 games",
+        "caption": "Chess.com rapid: rated 1833, peak 1862, 99.4th percentile, over 878 games."
       }
     ]
   }
