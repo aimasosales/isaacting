@@ -2,6 +2,7 @@
 title: "Growth operations plan for Luca Bayati"
 summary: "A plan to grow Luca Bayati's coaching business past content alone: YouTube positioning, a tighter onboarding loop, tracking and a webinar funnel for warm leads."
 date: 2026-12-10
+cover: "/projects/luca-growth-operations/luca-youtube-path-to-call.jpg"
 status: in-progress
 draft: false
 role: "Growth operator"
@@ -10,6 +11,7 @@ tools: ["ChatGPT", "Claude", "YouTube", "Instagram", "WhatsApp", "Supabase"]
 process:
   - step: "Positioned Luca on YouTube"
     note: "Problem-first videos that show the solution, to build authority with the right audience."
+    media: "/projects/luca-growth-operations/luca-youtube-offer.jpg"
   - step: "Found the operational gaps"
     note: "Tracking metrics, a WhatsApp community, faster fulfilment and more accountability for clients."
   - step: "Designed an onboarding form for new clients"

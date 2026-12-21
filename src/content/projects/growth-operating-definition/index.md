@@ -2,6 +2,7 @@
 title: "Defining growth operating"
 summary: "I'm writing a formal definition of growth operating, the field I work in. I started with a manifesto in May 2026 and published version 1.0 in December 2026."
 date: 2026-12-21
+cover: "/projects/growth-operating-definition/substack-definition.jpg"
 status: in-progress
 draft: false
 role: "Author"

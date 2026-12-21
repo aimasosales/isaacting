@@ -2,6 +2,7 @@
 title: "Content and lead engine for a trading educator"
 summary: "Growth operating for The Luxe Trader from October 2025 to July 2026: a short-form content method, a social-to-sales-call funnel, overseas connections and the sales calls themselves."
 date: 2025-10-01
+cover: "/projects/luxe-trader-content-engine/sales-director-dashboard.jpg"
 status: completed
 draft: false
 role: "Sales calls, content system, funnel design and workflows"

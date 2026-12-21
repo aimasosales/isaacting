@@ -25,6 +25,7 @@ process:
   - step: "Website redesign pitch for TM Automations"
     tool: "Google Slides"
     note: "August 2026."
+    media: "/projects/smaller-clients/slides/tm-automations-pitch.jpg"
 ---
 Not every client became a long case study. These are the smaller engagements: the slide decks I built for closing calls, and short strategy and setting work. The slides below have each client's prices cut out.
 
