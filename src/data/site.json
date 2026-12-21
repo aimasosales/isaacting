@@ -117,7 +117,7 @@
     }
   ],
   "luca": {
-    "intro": "Aimaso is a direct partner of Luca Bayati and his private founders' network, Dynasty Circle. Luca leads the content and the personal brand. I run the back end: the sites, funnels, setters and lead tracking behind his offers.",
+    "intro": "Aimaso is a direct partner of Luca Bayati and his private founders' network, Dynasty Circle. Luca leads the content and the personal brand. I run the back end: the sites, funnels, setters and lead tracking behind his offers. Our team also manages his DMs, with the calls and strategy behind them, and Luca works with us on our clients' content.",
     "record": [
       "Five-time European champion in CrossFire, the shooter game, and second in the world with his team at the 2016 world finals.",
       "The first European invited to play in China's pro league. He moved to China at 19 and spent three years in and around Shanghai.",
@@ -148,6 +148,11 @@
         "src": "/luca/luca-instagram.jpg",
         "alt": "Luca Bayati's verified Instagram profile, bayatiluca, with 39.8K followers",
         "caption": "His verified Instagram, @bayatiluca: 39.8K followers."
+      },
+      {
+        "src": "/luca/luca-dm-dashboard.jpg",
+        "alt": "Luca Bayati's DM dashboard: 629 new leads, 53 qualified, 14 booked and 5,032 messages sent",
+        "caption": "His DM dashboard, run by our team: 629 new leads, 53 qualified and 14 booked calls, from 5,032 messages sent."
       }
     ]
   },
