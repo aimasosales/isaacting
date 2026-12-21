@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --bg:#0A0A0A; --panel:#141210; --field:#181512;
+    --hair:rgba(201,162,39,0.16); --hair-strong:rgba(201,162,39,0.34);
+    --gold:#C9A227; --gold-bright:#E4C158;
+    --red:#8C1F26; --red-bright:#B23A3A;
+    --text:#EFE9DD; --muted:#9A9082; --faint:#5E5648;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--bg); height:100%; }
+  body{
+    font-family:'Inter',sans-serif; color:var(--text); overflow:hidden;
+  }
+
+  .progress-track{ position:fixed; top:0; left:0; right:0; height:3px; background:rgba(255,255,255,0.06); z-index:20; }
+  .progress-fill{ height:100%; background:linear-gradient(90deg,var(--red-bright),var(--gold-bright)); width:0%; transition:width .35s ease; }
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; padding:22px 24px 0;
+    display:flex; justify-content:space-between; align-items:center; z-index:15;
+  }
+  .back-btn{
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.06em; color:var(--muted);
+    background:none; border:none; cursor:pointer; padding:8px; opacity:0; pointer-events:none; transition:opacity .2s;
+  }
+  .back-btn.show{ opacity:1; pointer-events:auto; }
+  .back-btn:hover{ color:var(--gold-bright); }
+  .step-count{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.1em; color:var(--faint); }
+
+  .stage{
+    height:100vh; width:100%; display:flex; align-items:center; justify-content:center;
+    padding:90px 24px 40px;
+  }
+  .card{
+    max-width:600px; width:100%;
+    opacity:0; transform:translateY(14px);
+    animation:enter .5s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes enter{ to{ opacity:1; transform:translateY(0); } }
+
+  .eyebrow{ font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-bright); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+  .eyebrow::before{ content:""; width:20px; height:1px; background:var(--red-bright); }
+
+  .question{ font-family:'Fraunces',serif; font-weight:500; font-size:clamp(24px,4.6vw,36px); line-height:1.22; margin:0 0 12px; letter-spacing:-.01em; }
+  .question em{ color:var(--gold-bright); font-style:italic; font-weight:500; }
+  .subtext{ font-size:13.5px; color:var(--muted); margin-bottom:34px; line-height:1.5; }
+
+  input[type=text], input[type=tel], input[type=email], textarea{
+    width:100%; background:transparent; border:none; border-bottom:1px solid var(--hair-strong);
+    color:var(--text); font-family:'Fraunces',serif; font-size:22px; padding:10px 2px 14px;
+    outline:none; transition:border-color .2s;
+  }
+  input:focus, textarea:focus{ border-bottom-color:var(--gold-bright); }
+  input::placeholder, textarea::placeholder{ color:var(--faint); font-style:italic; }
+  textarea{ resize:none; min-height:90px; line-height:1.5; font-size:18px; }
+
+  .hint{ margin-top:14px; font-family:'Space Mono',monospace; font-size:10px; color:var(--faint); letter-spacing:.04em; }
+  .hint b{ color:var(--gold-bright); border:1px solid var(--hair-strong); border-radius:4px; padding:1px 6px; font-weight:400; }
+
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  .opt{
+    text-align:left; background:var(--field); border:1px solid var(--hair-strong); color:var(--text);
+    font-family:'Inter',sans-serif; font-size:15.5px; padding:15px 18px; cursor:pointer;
+    display:flex; align-items:center; gap:14px; transition:all .15s;
+  }
+  .opt:hover{ border-color:var(--gold); background:#1c1815; }
+  .opt.selected{ border-color:var(--gold-bright); background:rgba(201,162,39,0.1); }
+  .opt .k{
+    font-family:'Space Mono',monospace; font-size:10px; color:var(--faint); border:1px solid var(--hair-strong);
+    border-radius:4px; width:20px; height:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .opt.selected .k{ color:var(--gold-bright); border-color:var(--gold-bright); }
+
+  .continue{
+    margin-top:30px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--gold-bright); color:#151107; border:none; padding:13px 26px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px; transition:opacity .2s, transform .15s;
+  }
+  .continue:hover{ transform:translateX(2px); }
+  .continue:disabled{ opacity:.25; cursor:not-allowed; transform:none; }
+
+  .begin-btn{
+    margin-top:6px; font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    background:none; color:var(--gold-bright); border:1px solid var(--gold-bright); padding:14px 30px; cursor:pointer;
+    transition:all .2s;
+  }
+  .begin-btn:hover{ background:var(--gold-bright); color:#151107; }
+
+  .lede-time{ font-family:'Space Mono',monospace; font-size:10px; color:var(--faint); letter-spacing:.1em; margin-top:18px; }
+
+  #app{ position:relative; height:100vh; }
+  .stage{ position:absolute; top:0; left:0; }
+
+  @media (max-width:480px){ .stage{ padding:80px 20px 30px; align-items:flex-start; padding-top:110px; } }
+</style>
+</head>
+<body>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<div class="topbar">
+  <button class="back-btn" id="backBtn">← back</button>
+  <span class="step-count" id="stepCount"></span>
+</div>
+
+<div id="app"></div>
+
+<script>
+const state = { name:"", ig:"", phone:"", email:"", type:"", goal:"", invest:"", history:"", blocker:"", timeline:"" };
+
+const steps = [
+  {
+    type:"intro",
+    render:()=>`
+      <div class="eyebrow">East Asia Network</div>
+      <div class="question">A few questions<br>before we talk.</div>
+      <div class="subtext">Takes about 90 seconds. Straight answers get you a straight response.</div>
+      <button class="begin-btn" onclick="go(1)">Begin →</button>
+    `
+  },
+  {
+    type:"text", key:"name",
+    render:()=>`
+      <div class="eyebrow">01</div>
+      <div class="question">What's your name?</div>
+      <input type="text" id="field" placeholder="Type your name..." value="${state.name}" oninput="toggleContinue()">
+      ${continueBtn()}
+    `
+  },
+  {
+    type:"text", key:"ig",
+    render:()=>`
+      <div class="eyebrow">02</div>
+      <div class="question">${first(state.name)}what's your Instagram handle?</div>
+      <div class="subtext">So we can actually see who we're talking to.</div>
+      <input type="text" id="field" placeholder="@yourhandle" value="${state.ig}" oninput="toggleContinue()">
+      ${continueBtn()}
+    `
+  },
+  {
+    type:"tel", key:"phone",
+    render:()=>`
+      <div class="eyebrow">03</div>
+      <div class="question">Best number to reach you?</div>
+      <div class="subtext">Only used for call reminders — nothing else.</div>
+      <input type="tel" id="field" placeholder="+1 555 000 0000" value="${state.phone}" oninput="toggleContinue()">
+      ${continueBtn()}
+    `
+  },
+  {
+    type:"email", key:"email",
+    render:()=>`
+      <div class="eyebrow">04</div>
+      <div class="question">And your email?</div>
+      <input type="email" id="field" placeholder="you@email.com" value="${state.email}" oninput="toggleContinue()">
+      ${continueBtn()}
+    `
+  },
+  {
+    type:"select", key:"type",
+    render:()=>`
+      <div class="eyebrow">05</div>
+      <div class="question">Which of these fits you best?</div>
+      <div class="options">
+        ${opt("A","E-commerce / sourcing","type")}
+        ${opt("B","Trading / finance","type")}
+        ${opt("C","Agency / coaching / consulting","type")}
+        ${opt("D","Something else","type")}
+      </div>
+    `
+  },
+  {
+    type:"select", key:"goal",
+    render:()=>`
+      <div class="eyebrow">06</div>
+      <div class="question">What are you looking for, most?</div>
+      <div class="options">
+        ${opt("A","Growing my personal brand & status","goal")}
+        ${opt("B","Connections & access in Asia","goal")}
+        ${opt("C","Both — brand and real-world access","goal")}
+        ${opt("D","Just exploring for now","goal")}
+      </div>
+    `
+  },
+  {
+    type:"select", key:"invest",
+    render:()=>`
+      <div class="eyebrow">07</div>
+      <div class="question">The program is a <em>six-month membership</em>, with a private one-to-one tier above it.</div>
+      <div class="subtext">Realistically — could you invest at that level in the next 30 days?</div>
+      <div class="options">
+        ${opt("A","Yes, ready now","invest")}
+        ${opt("B","Yes, within 1–3 months","invest")}
+        ${opt("C","Not yet, but working toward it","invest")}
+        ${opt("D","No","invest")}
+      </div>
+    `
+  },
+  {
+    type:"select", key:"history",
+    render:()=>`
+      <div class="eyebrow">08</div>
+      <div class="question">Have you invested in a coach, mentor, or program before?</div>
+      <div class="options">
+        ${opt("A","Yes","history")}
+        ${opt("B","No","history")}
+      </div>
+    `
+  },
+  {
+    type:"textarea", key:"blocker",
+    render:()=>`
+      <div class="eyebrow">09</div>
+      <div class="question">In your own words —</div>
+      <div class="subtext">What's the #1 thing holding your business or brand back right now?</div>
+      <textarea id="field" placeholder="Type as much or as little as you like..." oninput="toggleContinue()">${state.blocker}</textarea>
+      ${continueBtn()}
+    `
+  },
+  {
+    type:"select", key:"timeline",
+    render:()=>`
+      <div class="eyebrow">10</div>
+      <div class="question">If we're a fit, how soon do you want to start?</div>
+      <div class="options">
+        ${opt("A","ASAP","timeline")}
+        ${opt("B","Within a month","timeline")}
+        ${opt("C","Just exploring","timeline")}
+      </div>
+    `
+  },
+  {
+    type:"outro",
+    render:()=>`
+      <div class="eyebrow">Done</div>
+      <div class="question">Thanks, ${state.name || "you"}.</div>
+      <div class="subtext">We're reviewing your answers now. If it's a fit, you'll get access to book a time directly.</div>
+      <div class="lede-time">— East Asia Network</div>
+    `
+  }
+];
+
+let i = 0;
+
+function first(name){ return name ? name.split(" ")[0] + ", " : ""; }
+
+function continueBtn(){
+  return `<button class="continue" id="continueBtn" onclick="submitField()" disabled>Continue →</button>
+          <div class="hint"><b>↵</b> or click continue</div>`;
+}
+
+function toggleContinue(){
+  const field = document.getElementById("field");
+  const btn = document.getElementById("continueBtn");
+  if (field && btn) btn.disabled = field.value.trim().length === 0;
+}
+
+function submitField(){
+  const field = document.getElementById("field");
+  commitAndNext(steps[i], field.value);
+}
+
+function opt(k, label, key){
+  const selected = state[key] === label ? "selected" : "";
+  return `<button class="opt ${selected}" onclick="selectOpt('${key}','${label.replace(/'/g,"\\'")}')"><span class="k">${k}</span>${label}</button>`;
+}
+
+function render(){
+  const app = document.getElementById("app");
+  const s = steps[i];
+  app.innerHTML = `<div class="stage"><div class="card">${s.render()}</div></div>`;
+
+  document.getElementById("backBtn").classList.toggle("show", i > 0 && i < steps.length - 1);
+  document.getElementById("stepCount").textContent = (i > 0 && i < steps.length - 1) ? `${String(i).padStart(2,"0")} / ${steps.length - 2}` : "";
+  document.getElementById("progressFill").style.width = `${(i / (steps.length - 1)) * 100}%`;
+
+  const field = document.getElementById("field");
+  if (field){
+    field.focus();
+    toggleContinue();
+    field.addEventListener("keydown", (e)=>{
+      if (e.key === "Enter" && !(s.type==="textarea" && e.shiftKey)){
+        e.preventDefault();
+        commitAndNext(s, field.value);
+      }
+    });
+  }
+}
+
+function commitAndNext(step, value){
+  if (step.key) state[step.key] = value.trim();
+  if (step.type !== "select" && step.key && !value.trim()) return;
+  go(i + 1);
+}
+
+function selectOpt(key, label){
+  state[key] = label;
+  render();
+  setTimeout(()=>go(i + 1), 260);
+}
+
+function go(n){
+  if (n < 0 || n > steps.length - 1) return;
+  i = n;
+  render();
+}
+
+document.getElementById("backBtn").addEventListener("click", ()=> go(i - 1));
+
+render();
+</script>
+
+<div style="position:fixed;left:14px;bottom:12px;z-index:60;font:11px/1.4 'Space Mono',monospace;letter-spacing:.04em;color:#A79E8D;background:rgba(10,10,10,.8);border:1px solid rgba(201,162,39,.25);padding:5px 9px;border-radius:6px">Public copy · prices removed</div>
+</body>
+</html>

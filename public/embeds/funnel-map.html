@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Map</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root{
+    --bg:#0A0A0A; --panel:#141210; --panel-2:#1A1714;
+    --hair:rgba(201,162,39,0.18); --hair-strong:rgba(201,162,39,0.36);
+    --gold:#C9A227; --gold-bright:#E4C158;
+    --red:#8C1F26; --red-bright:#B23A3A;
+    --text:#EFE9DD; --muted:#9A9082; --faint:#5E5648;
+    --prospect:#7C8B99; --system:#6E8E7A; --setter:#5B8FB0; --closer:#9B7FBF; --luca:#C9A227;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="light"]){ /* brand is intentionally dark-only */ }
+  }
+  :root[data-theme="dark"]{ }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--bg); }
+  body{
+    font-family:'Inter',sans-serif; color:var(--text);
+    padding:56px 18px 80px; min-height:100vh;
+  }
+  .wrap{ max-width:760px; margin:0 auto; }
+
+  .eyebrow{ display:flex; align-items:center; gap:10px; font-family:'Space Mono',monospace; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--gold-bright); margin-bottom:10px; }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--red-bright); }
+  h1{ font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,4.4vw,38px); margin:0 0 6px; letter-spacing:-.01em; }
+  h1 em{ font-style:italic; color:var(--gold-bright); font-weight:500; }
+  .sub{ font-size:12.5px; color:var(--muted); margin-bottom:44px; }
+
+  .trunk{ display:flex; flex-direction:column; align-items:center; }
+
+  .node{
+    position:relative;
+    width:100%; max-width:320px;
+    background:var(--panel);
+    border:1px solid var(--hair-strong);
+    padding:16px 20px;
+    display:flex; align-items:center; gap:14px;
+  }
+  .node .num{ font-family:'Fraunces',serif; font-style:italic; font-size:20px; color:var(--red-bright); flex-shrink:0; width:22px; }
+  .node .label{ font-family:'Fraunces',serif; font-size:16px; color:var(--text); flex:1; }
+  .node .tag{ font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:20px; flex-shrink:0; white-space:nowrap; }
+
+  .tag-prospect{ color:var(--prospect); border:1px solid var(--prospect); }
+  .tag-system{ color:var(--system); border:1px solid var(--system); }
+  .tag-setter{ color:var(--setter); border:1px solid var(--setter); }
+  .tag-closer{ color:var(--closer); border:1px solid var(--closer); }
+  .tag-luca{ color:var(--luca); border:1px solid var(--luca); }
+  .tag-team{ color:var(--gold-bright); border:1px solid var(--gold-bright); }
+
+  .arrow{ font-family:'Space Mono',monospace; color:var(--faint); font-size:14px; line-height:1; margin:6px 0; }
+  .connector{ width:1px; height:22px; background:var(--hair-strong); }
+
+  .decision{
+    font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--red-bright); border:1px solid var(--red); border-radius:20px; padding:4px 12px;
+    margin:4px 0 14px;
+  }
+
+  .branch-row{
+    display:flex; gap:20px; justify-content:center; width:100%; margin-bottom:6px; flex-wrap:wrap;
+  }
+  .branch{ flex:1; min-width:200px; max-width:270px; display:flex; flex-direction:column; align-items:center; }
+  .branch-cap{ font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+  .branch .node{ max-width:100%; }
+  .loop{ font-family:'Space Mono',monospace; font-size:9px; color:var(--faint); text-align:center; margin-top:8px; letter-spacing:.04em; }
+
+  .converge{ height:26px; width:1px; background:var(--hair-strong); position:relative; }
+  .converge-row{ display:flex; justify-content:center; gap:220px; margin-bottom:-6px; }
+  @media (max-width:560px){ .converge-row{ display:none; } }
+
+  .legend{ margin-top:56px; padding-top:26px; border-top:1px solid var(--hair); display:flex; flex-wrap:wrap; gap:10px 22px; justify-content:center; }
+  .legend .item{ display:flex; align-items:center; gap:7px; font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .legend .dot{ width:8px; height:8px; border-radius:50%; }
+
+  .side-note{
+    max-width:320px; margin:0 auto 18px; text-align:center;
+    font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--faint);
+  }
+
+  .section-divider{ height:1px; background:var(--hair); margin:70px 0 46px; }
+
+  .htimeline{ position:relative; display:flex; justify-content:space-between; gap:8px; margin:44px 0 8px; }
+  .htimeline::before{ content:""; position:absolute; top:7px; left:3%; right:3%; height:1px; background:var(--hair-strong); }
+  @media (max-width:600px){
+    .htimeline{ flex-wrap:wrap; row-gap:34px; }
+    .htimeline::before{ display:none; }
+    .tstop{ min-width:44%; }
+  }
+  .tstop{ position:relative; flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 6px; }
+  .tstop .dot{ width:14px; height:14px; border-radius:50%; background:var(--bg); border:1px solid var(--gold); margin-bottom:14px; z-index:1; }
+  .tstop .time{ font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.14em; color:var(--gold-bright); margin-bottom:7px; text-transform:uppercase; }
+  .tstop .what{ font-family:'Fraunces',serif; font-size:15px; color:var(--text); margin-bottom:8px; }
+  .tstop .tag{ font-family:'Space Mono',monospace; font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 8px; border-radius:20px; }
+
+  .notes-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+  .note-chip{
+    font-family:'Space Mono',monospace; font-size:9px; letter-spacing:.06em;
+    color:var(--muted); border:1px solid var(--hair-strong); border-radius:20px;
+    padding:6px 14px; white-space:nowrap;
+  }
+  .note-chip b{ color:var(--gold-bright); font-weight:400; }
+
+  .arrow-h{ font-family:'Space Mono',monospace; color:var(--faint); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">East Asia Network</div>
+  <h1>Lead → <em>Booked Call</em></h1>
+  <div class="sub">Sept 11 walkthrough</div>
+
+  <div class="trunk">
+
+    <div class="node"><span class="num">一</span><span class="label">Instagram</span><span class="tag tag-prospect">Prospect</span></div>
+    <div class="connector"></div><div class="arrow">▾</div><div class="connector"></div>
+
+    <div class="node"><span class="num">二</span><span class="label">Website</span><span class="tag tag-system">System</span></div>
+    <div class="connector"></div><div class="arrow">▾</div><div class="connector"></div>
+
+    <div class="node"><span class="num">三</span><span class="label">Form</span><span class="tag tag-prospect">Prospect</span></div>
+    <div class="connector"></div><div class="arrow">▾</div>
+    <div class="decision">Setter Reviews</div>
+
+    <div class="branch-row">
+      <div class="branch">
+        <div class="branch-cap">Not Ready</div>
+        <div class="node"><span class="label">Private Circle</span><span class="tag tag-system">System</span></div>
+        <div class="loop">↺ nurtured, re-enters later</div>
+      </div>
+      <div class="branch">
+        <div class="branch-cap">Qualified</div>
+        <div class="node"><span class="num">四</span><span class="label">VSL</span><span class="tag tag-prospect">Prospect</span></div>
+      </div>
+    </div>
+
+    <div class="connector" style="margin-top:8px"></div><div class="arrow">▾</div>
+    <div class="decision">Setter Routes</div>
+
+    <div class="branch-row">
+      <div class="branch">
+        <div class="branch-cap">VIP / German</div>
+        <div class="node"><span class="label">Luca's Cal.</span><span class="tag tag-luca">Luca</span></div>
+      </div>
+      <div class="branch">
+        <div class="branch-cap">Standard</div>
+        <div class="node"><span class="label">Closer's Cal.</span><span class="tag tag-closer">Closer</span></div>
+      </div>
+    </div>
+
+    <div class="converge-row"><div class="converge"></div><div class="converge"></div></div>
+    <div class="arrow">▾</div><div class="connector"></div>
+
+    <div class="node"><span class="num">五</span><span class="label">Book Call</span><span class="tag tag-system">System</span></div>
+    <div class="connector"></div><div class="arrow">▾</div><div class="connector"></div>
+
+    <div class="node"><span class="num">六</span><span class="label">Sales Call</span><span class="tag tag-luca">Luca / Closer</span></div>
+    <div class="connector"></div><div class="arrow">▾</div>
+    <div class="decision">Outcome</div>
+
+    <div class="branch-row">
+      <div class="branch">
+        <div class="branch-cap">Close</div>
+        <div class="node"><span class="num">七</span><span class="label">Onboard</span><span class="tag tag-team">Team</span></div>
+        <div class="loop">↺ becomes proof content</div>
+      </div>
+      <div class="branch">
+        <div class="branch-cap">No Close</div>
+        <div class="node"><span class="label">Follow-Up</span><span class="tag tag-setter">Setter</span></div>
+        <div class="loop">↺ back to Private Circle</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="side-note">Setter · Closer · Luca · Isaac — one shared tracker</div>
+
+  <div class="legend">
+    <div class="item"><span class="dot" style="background:var(--prospect)"></span>Prospect</div>
+    <div class="item"><span class="dot" style="background:var(--system)"></span>System</div>
+    <div class="item"><span class="dot" style="background:var(--setter)"></span>Setter</div>
+    <div class="item"><span class="dot" style="background:var(--closer)"></span>Closer</div>
+    <div class="item"><span class="dot" style="background:var(--luca)"></span>Luca</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="eyebrow">Section Two</div>
+  <h1>Before The <em>Call</em></h1>
+  <div class="sub">Show-up sequence</div>
+
+  <div class="htimeline">
+    <div class="tstop">
+      <div class="dot"></div>
+      <div class="time">T–48h</div>
+      <div class="what">Check-In<br>+ Asset 1</div>
+      <span class="tag tag-setter">Setter</span>
+    </div>
+    <div class="tstop">
+      <div class="dot"></div>
+      <div class="time">T–24h</div>
+      <div class="what">Check-In<br>+ Asset 2</div>
+      <span class="tag tag-setter">Setter</span>
+    </div>
+    <div class="tstop">
+      <div class="dot"></div>
+      <div class="time">T–5min</div>
+      <div class="what">SMS<br>Reminder</div>
+      <span class="tag tag-system">System</span>
+    </div>
+    <div class="tstop">
+      <div class="dot"></div>
+      <div class="time">On Call</div>
+      <div class="what">Open w/<br>Asset</div>
+      <span class="tag tag-luca">Luca / Closer</span>
+    </div>
+  </div>
+
+  <div class="notes-row">
+    <div class="note-chip">Phone (Form) <b>→</b> Calendly SMS</div>
+    <div class="note-chip">Asset 1 ≠ Asset 2 <b>·</b> different angle each time</div>
+    <div class="note-chip">Asset <b>=</b> call opener, not homework</div>
+  </div>
+
+</div>
+</body>
+</html>

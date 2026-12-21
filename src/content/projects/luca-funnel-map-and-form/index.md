@@ -18,3 +18,13 @@ process:
     note: "A separate qualifying form, one question per screen, built from the Aimaso guidelines."
 ---
 Luca had never run a funnel, so I needed him to see one. I asked for a map with almost no words on it, so I could walk him through it live and adapt to what he'd said on earlier calls.
+
+## The pages themselves
+
+The funnel map I walked Luca through on the call:
+
+<div class="embed"><iframe src="/embeds/funnel-map.html" title="The funnel map" loading="lazy" style="height:75vh"></iframe><p class="note"><a href="/embeds/funnel-map.html" target="_blank" rel="noopener">Open the funnel map full screen</a></p></div>
+
+The qualifying form, one question per screen. It doesn't send answers anywhere in this copy, and I took the prices out of the budget question.
+
+<div class="embed"><iframe src="/embeds/qualifying-form.html" title="The qualifying form" loading="lazy" style="height:70vh"></iframe><p class="note"><a href="/embeds/qualifying-form.html" target="_blank" rel="noopener">Open the qualifying form full screen</a></p></div>

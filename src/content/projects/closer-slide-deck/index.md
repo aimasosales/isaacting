@@ -16,3 +16,9 @@ process:
     note: "One HTML file the closer can open in any browser."
 ---
 Closers need something to point at, not a script. This deck follows the call from start to finish, and a hidden mode gives the closer a prompt for each slide.
+
+## The deck itself
+
+This is the actual HTML deck. Scroll inside it to move through the slides. In this public copy I cut out the prices and the closer notes.
+
+<div class="embed"><iframe src="/embeds/closer-deck.html" title="The closer deck" loading="lazy" style="height:75vh"></iframe><p class="note"><a href="/embeds/closer-deck.html" target="_blank" rel="noopener">Open the closer deck full screen</a></p></div>
