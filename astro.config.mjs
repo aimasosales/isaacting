@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync, writeFileSync, rmSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, cpSync, rmSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import site from './src/data/site.json' with { type: 'json' };
@@ -27,7 +27,8 @@ const stripPrivateMedia = {
 
 // The site is also served under a sub-path (aimaso.com/isaac through a proxy).
 // Files stay at the root of dist; every root-relative link, image and CSS url in
-// the built pages is prefixed, and vercel.json rewrites /isaac/* back to /*.
+// the built pages is prefixed, and a copy of the whole build is placed under
+// dist/isaac/ so both / and /isaac/ serve the same pages.
 const BASE_PREFIX = process.env.BASE_PREFIX ?? '/isaac';
 const prefixLinks = {
   name: 'prefix-links',
@@ -44,6 +45,13 @@ const prefixLinks = {
           .replace(/url\((["']?)\/(?!\/)/g, (_, q) => `url(${q}${BASE_PREFIX}/`);
         if (out !== s) writeFileSync(f, out);
       }
+      const sub = join(root, BASE_PREFIX.replace(/^\/+/, ''));
+      rmSync(sub, { recursive: true, force: true });
+      const tmp = root.replace(/\/+$/, '') + '-sub';
+      rmSync(tmp, { recursive: true, force: true });
+      cpSync(root, tmp, { recursive: true });
+      cpSync(tmp, sub, { recursive: true });
+      rmSync(tmp, { recursive: true, force: true });
     },
   },
 };

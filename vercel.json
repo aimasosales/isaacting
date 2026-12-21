@@ -3,15 +3,5 @@
   "framework": "astro",
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/isaac",
-      "destination": "/"
-    },
-    {
-      "source": "/isaac/:path*",
-      "destination": "/:path*"
-    }
-  ]
+  "outputDirectory": "dist"
 }
