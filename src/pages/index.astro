@@ -45,58 +45,6 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
   </aside>
   </div></div>
 
-  {site.notable && (
-    <section id="notable">
-      <div class="wrap">
-        <h2>Notable</h2>
-        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">What I've done beyond the numbers: things I've represented, built and started.</p>
-        <div class="grid4">
-          {site.notable.map((n) => {
-            const inner = <><h3>{n.title}</h3><p class="muted" style="margin:0">{n.text}</p>{n.href && <span class="more">See the project →</span>}</>;
-            return n.href ? <a class="card notable reveal" href={n.href}>{inner}</a> : <div class="card notable reveal">{inner}</div>;
-          })}
-        </div>
-        {site.credentials && (<>
-          <h3 class="subhead">Credentials and certificates</h3>
-          <div class="creds">
-            {site.credentials.items.map((c) => {
-              const inner = <><span class="ticon" role="img" aria-label={c.issuer} style={`--i:url(/icons/${c.icon}.svg)`}></span><div><h4>{c.title}</h4><p class="muted" style="margin:0">{c.issuer} · {c.date}</p>{c.href && <span class="more">See the credential ↗</span>}</div></>;
-              return c.href ? <a class="card cred reveal" href={c.href} rel="noopener">{inner}</a> : <div class="card cred reveal">{inner}</div>;
-            })}
-          </div>
-          <div class="certs">
-            {site.credentials.certificates.map((c) => <figure class="reveal"><img src={c.src} alt={c.alt} loading="lazy"><figcaption class="muted">{c.caption}</figcaption></figure>)}
-          </div>
-        </>)}
-      </div>
-    </section>
-  )}
-
-  {site.luca && (
-    <section id="luca" class="partner">
-      <div class="wrap">
-        <p class="eyebrow">Partner</p>
-        <h2 class="big">Direct partner of Luca&nbsp;Bayati</h2>
-        <div class="grid2" style="margin-top:28px">
-          <div>
-            {site.luca.photo && <img class="partner-photo reveal" src={site.luca.photo.src} alt={site.luca.photo.alt} loading="lazy">}
-            {site.luca.proof?.map((p) => <figure class="proofshot reveal"><img src={p.src} alt={p.alt} loading="lazy"><figcaption class="muted">{p.caption}</figcaption></figure>)}
-          </div>
-          <div class="prose">
-            <p class="lede" style="margin-top:0">{site.luca.intro}</p>
-            <ul class="bglist">{site.luca.record.map((r) => <li class="reveal">{r}</li>)}</ul>
-            <div style="margin-top:24px">
-            {site.luca.work.map((w) => {
-              const inner = <><h3>{w.title}</h3><p class="muted" style="margin:0">{w.text}</p>{w.href && <span class="more">See the project →</span>}</>;
-              return w.href ? <a class="card notable reveal" style="margin-bottom:14px" href={w.href}>{inner}</a> : <div class="card notable reveal" style="margin-bottom:14px">{inner}</div>;
-            })}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
   {site.aimaso && (
     <section id="aimaso">
       <div class="wrap">
@@ -127,15 +75,26 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
     </section>
   )}
 
-  {proof.length > 0 && (
-    <section id="proof">
+  {site.luca && (
+    <section id="luca" class="partner">
       <div class="wrap">
-        <h2>Proof in numbers</h2>
-        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">Counted from the application sheets, pipelines and docs behind my work. Totals only: no names or contact details.</p>
-        <div class="proofgrid">
-          {proof.map((p) => (
-            <div class="card reveal"><div class="big">{p.data.number}</div><p style="margin:6px 0 8px">{p.data.label}</p>{p.data.when && <div class="label muted">{p.data.when}</div>}</div>
-          ))}
+        <p class="eyebrow">Partner</p>
+        <h2 class="big">Direct partner of Luca&nbsp;Bayati</h2>
+        <div class="grid2" style="margin-top:28px">
+          <div>
+            {site.luca.photo && <img class="partner-photo reveal" src={site.luca.photo.src} alt={site.luca.photo.alt} loading="lazy">}
+            {site.luca.proof?.map((p) => <figure class="proofshot reveal"><img src={p.src} alt={p.alt} loading="lazy"><figcaption class="muted">{p.caption}</figcaption></figure>)}
+          </div>
+          <div class="prose">
+            <p class="lede" style="margin-top:0">{site.luca.intro}</p>
+            <ul class="bglist">{site.luca.record.map((r) => <li class="reveal">{r}</li>)}</ul>
+            <div style="margin-top:24px">
+            {site.luca.work.map((w) => {
+              const inner = <><h3>{w.title}</h3><p class="muted" style="margin:0">{w.text}</p>{w.href && <span class="more">See the project →</span>}</>;
+              return w.href ? <a class="card notable reveal" style="margin-bottom:14px" href={w.href}>{inner}</a> : <div class="card notable reveal" style="margin-bottom:14px">{inner}</div>;
+            })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -161,6 +120,47 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
       </div>
     </div>
   </section>
+
+  {site.notable && (
+    <section id="notable">
+      <div class="wrap">
+        <h2>Notable</h2>
+        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">What I've done beyond the numbers: things I've represented, built and started.</p>
+        <div class="grid4">
+          {site.notable.map((n) => {
+            const inner = <><h3>{n.title}</h3><p class="muted" style="margin:0">{n.text}</p>{n.href && <span class="more">See the project →</span>}</>;
+            return n.href ? <a class="card notable reveal" href={n.href}>{inner}</a> : <div class="card notable reveal">{inner}</div>;
+          })}
+        </div>
+        {site.credentials && (<>
+          <h3 class="subhead">Credentials and certificates</h3>
+          <div class="creds">
+            {site.credentials.items.map((c) => {
+              const inner = <><span class="ticon" role="img" aria-label={c.issuer} style={`--i:url(/icons/${c.icon}.svg)`}></span><div><h4>{c.title}</h4><p class="muted" style="margin:0">{c.issuer} · {c.date}</p>{c.href && <span class="more">See the credential ↗</span>}</div></>;
+              return c.href ? <a class="card cred reveal" href={c.href} rel="noopener">{inner}</a> : <div class="card cred reveal">{inner}</div>;
+            })}
+          </div>
+          <div class="certs">
+            {site.credentials.certificates.map((c) => <figure class="reveal"><img src={c.src} alt={c.alt} loading="lazy"><figcaption class="muted">{c.caption}</figcaption></figure>)}
+          </div>
+        </>)}
+      </div>
+    </section>
+  )}
+
+  {proof.length > 0 && (
+    <section id="proof">
+      <div class="wrap">
+        <h2>Proof in numbers</h2>
+        <p class="muted" style="margin:-8px 0 28px;max-width:60ch">Counted from the application sheets, pipelines and docs behind my work. Totals only: no names or contact details.</p>
+        <div class="proofgrid">
+          {proof.map((p) => (
+            <div class="card reveal"><div class="big">{p.data.number}</div><p style="margin:6px 0 8px">{p.data.label}</p>{p.data.when && <div class="label muted">{p.data.when}</div>}</div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section id="background">
     <div class="wrap grid2">
