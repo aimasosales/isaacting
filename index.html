@@ -399,7 +399,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </style>
 <script>
 // Application form. Paste your Apps Script web app URL between the quotes to receive entries automatically.
-const APPLY_ENDPOINT='';
+const APPLY_ENDPOINT='https://script.google.com/macros/s/AKfycbzFSHutPF7Olca7voOzqTuGyon8LW2SshczAkFl0IGRe4Ruu_9WRfd_GJWf2sW5_XgqSg/exec';
 (()=>{const box=document.getElementById('af');if(!box)return;
 const L=(e,z)=>'<span lang="en">'+e+'</span><span lang="zh-CN">'+z+'</span>';
 const Q=[
@@ -434,7 +434,7 @@ form.onsubmit=async ev=>{ev.preventDefault();const q=Q[at];if(q.o)return;const f
  const gap=Q.findIndex(x=>!ans[x.k]);if(gap>-1)return show(gap,true);
  if(form.website.value)return;
  let sent=false;const btn=f.querySelector('.go');btn.disabled=true;
- if(APPLY_ENDPOINT){try{const r=await fetch(APPLY_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(ans),signal:AbortSignal.timeout(10000)});sent=(await r.json()).ok===true}catch(e){}}
+ if(APPLY_ENDPOINT){try{const r=await fetch(APPLY_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(ans),signal:AbortSignal.timeout(20000)});sent=(await r.json()).ok===true}catch(e){}}
  finish(sent)};
 show(0);
 })();
