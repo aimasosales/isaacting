@@ -25,11 +25,10 @@ const stripPrivateMedia = {
   },
 };
 
-// The site is also served under a sub-path (aimaso.com/isaac through a proxy).
-// Files stay at the root of dist; every root-relative link, image and CSS url in
-// the built pages is prefixed, and a copy of the whole build is placed under
-// dist/isaac/ so both / and /isaac/ serve the same pages.
-const BASE_PREFIX = process.env.BASE_PREFIX ?? '/isaac';
+// Pages are served once, at the root, so every internal link matches its canonical URL.
+// /isaac/* redirects to /* (vercel.json). Set BASE_PREFIX=/isaac only if a proxy
+// ever serves the site under a sub-path.
+const BASE_PREFIX = process.env.BASE_PREFIX ?? '';
 const prefixLinks = {
   name: 'prefix-links',
   hooks: {
