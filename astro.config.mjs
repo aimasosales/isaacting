@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
 import { readdirSync, readFileSync, writeFileSync, cpSync, rmSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,7 +42,7 @@ const prefixLinks = {
         if (!f.endsWith('.html') && !f.endsWith('.css')) continue;
         const s = readFileSync(f, 'utf8');
         const out = s
-          .replace(/\b(href|src|poster)=(["'])\/(?!\/)/g, (_, a, q) => `${a}=${q}${BASE_PREFIX}/`)
+          .replace(new RegExp(`\\b(href|src|poster)=(["'])\\/(?!\\/|${BASE_PREFIX.replace(/^\/+/, '')}\\/)`, 'g'), (_, a, q) => `${a}=${q}${BASE_PREFIX}/`)
           .replace(/url\((["']?)\/(?!\/)/g, (_, q) => `url(${q}${BASE_PREFIX}/`);
         if (out !== s) writeFileSync(f, out);
       }
@@ -59,7 +60,7 @@ const prefixLinks = {
 export default defineConfig({
   site: site.url,
   trailingSlash: 'ignore',
-  integrations: [
+  integrations: [react(), 
     sitemap({ filter: (page) => !page.endsWith('/library/') || process.env.LIBRARY_PUBLIC === '1' }),
     stripPrivateMedia,
     prefixLinks,

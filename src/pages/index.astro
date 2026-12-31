@@ -4,6 +4,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Tool from '../components/Tool.astro';
 import site from '../data/site.json';
 import { getProjects } from '../lib';
+import GlassFolder from '../components/ui/glass-folder-cards';
 const projects = await getProjects();
 const live = projects.filter((p) => !p.data.draft);
 const tools = [...new Set([...projects.flatMap((p) => p.data.tools), ...(site.extraTools ?? [])])];
@@ -11,6 +12,23 @@ const L = site.links;
 import { getCollection } from 'astro:content';
 const showDraftsP = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.show)).sort((a, b) => a.id.localeCompare(b.id));
+// Glass folder cards: links and images get the sub-path here, because React
+// props are not rewritten by the build's link prefixer.
+const BASE = (process.env.BASE_PREFIX ?? '/isaac').replace(/\/+$/, '');
+const at = (u?: string) => (u && u.startsWith('/') ? BASE + u : u);
+const monthYear = (d?: Date) => (d ? d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) : 'Ongoing');
+const asFile = (p: (typeof live)[number]) => ({ name: p.data.title, meta: monthYear(p.data.date), image: at(p.data.cover), href: at(`/projects/${p.id}/`) });
+const clientFolders = [
+  { label: 'Luca Bayati', art: 'ember', files: live.filter((p) => p.data.client === 'Luca Bayati').map(asFile) },
+  { label: 'The Luxe Trader', art: 'verdant', files: live.filter((p) => ['luxe-trader-content-engine', 'client-sales-dashboards'].includes(p.id)).map(asFile) },
+  { label: 'Inside Aimaso', art: 'dusk', files: live.filter((p) => ['aimaso-licensing', 'aimaso-team-calls', 'client-onboarding-system', 'high-value-leads-tracker'].includes(p.id)).map(asFile) },
+].filter((f) => f.files.length);
+const certs = site.credentials?.certificates ?? [];
+const credFolders = site.credentials ? [
+  { label: 'AI credentials', art: 'verdant', files: site.credentials.items.map((c) => ({ name: c.title, meta: `${c.issuer} · ${c.date}`, href: c.href })) },
+  { label: 'Chess', art: 'ember', files: certs.filter((c) => /chess/i.test(c.src)).map((c) => ({ name: c.caption.split(':')[0].split(',')[0], meta: /chesscom/.test(c.src) ? 'Rapid 1833 · top 0.6%' : 'Apr 2026', image: at(c.src), href: at(c.src) })) },
+  { label: 'Taiwan exchange', art: 'dusk', files: certs.filter((c) => /taiwan/i.test(c.src)).map((c) => ({ name: 'Certificate of participation', meta: 'Apr to Jun 2023', image: at(c.src), href: at(c.src) })) },
+].filter((f) => f.files.length) : [];
 ---
 <Base>
   <div class="band"><div class="wrap hero herogrid"><div>
@@ -134,15 +152,10 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
         </div>
         {site.credentials && (<>
           <h3 class="subhead">Credentials and certificates</h3>
-          <div class="creds">
-            {site.credentials.items.map((c) => {
-              const inner = <><span class="ticon" role="img" aria-label={c.issuer} style={`--i:url(/icons/${c.icon}.svg)`}></span><div><h4>{c.title}</h4><p class="muted" style="margin:0">{c.issuer} · {c.date}</p>{c.href && <span class="more">See the credential ↗</span>}</div></>;
-              return c.href ? <a class="card cred reveal" href={c.href} rel="noopener">{inner}</a> : <div class="card cred reveal">{inner}</div>;
-            })}
+          <div class="folders">
+            {credFolders.map((f, i) => <GlassFolder client:visible label={f.label} tone="dark" art={f.art} seed={i + 3} action="none" files={f.files} width={300} appearDelay={i * 140} />)}
           </div>
-          <div class="certs">
-            {site.credentials.certificates.map((c) => <figure class="reveal"><img src={c.src} alt={c.alt} loading="lazy"><figcaption class="muted">{c.caption}</figcaption></figure>)}
-          </div>
+          <p class="muted folder-hint">Hover a folder to lean it, click to open it.</p>
         </>)}
       </div>
     </section>
@@ -178,6 +191,12 @@ const proof = (await getCollection('proof', ({ data }) => showDraftsP || data.sh
     <div class="wrap">
       <h2>Proof of work</h2>
       <p class="muted" style="margin:-8px 0 28px;max-width:60ch">Each project is logged when it ships: the live link, how it was built, the tools and references behind it.</p>
+      {clientFolders.length > 0 && (<>
+        <div class="folders">
+          {clientFolders.map((f, i) => <GlassFolder client:visible label={f.label} meta={`${f.files.length} project${f.files.length === 1 ? '' : 's'}`} tone="dark" art={f.art} seed={i + 7} action="none" files={f.files} width={300} appearDelay={i * 140} />)}
+        </div>
+        <p class="muted folder-hint">Hover a folder to lean it, click to open it and pick a project. Every project is listed below too.</p>
+      </>)}
       <div class="projects">{projects.map((p) => <ProjectCard entry={p} />)}</div>
     </div>
   </section>

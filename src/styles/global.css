@@ -126,3 +126,5 @@ h3.subhead{margin:48px 0 18px}
 @media (max-width:860px){.certs{grid-template-columns:1fr}}
 .certs figure{margin:0}.certs img{width:100%;border-radius:12px;border:1px solid var(--line)}
 .certs figcaption{font-size:14px;margin-top:8px}
+.folders{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:28px 48px;margin:36px 0 8px}
+.folder-hint{text-align:center;font-size:13px;margin:8px 0 32px}
