@@ -26,7 +26,7 @@ const clientFolders = [
 const certs = site.credentials?.certificates ?? [];
 const credFolders = site.credentials ? [
   { label: 'AI credentials', art: 'verdant', files: site.credentials.items.map((c) => ({ name: c.title, meta: `${c.issuer} · ${c.date}`, href: c.href })) },
-  { label: 'Chess', art: 'ember', files: certs.filter((c) => /chess/i.test(c.src)).map((c) => ({ name: c.caption.split(':')[0].split(',')[0], meta: /chesscom/.test(c.src) ? 'Rapid 1833 · top 0.6%' : 'Apr 2026', image: at(c.src), href: at(c.src) })) },
+  { label: 'Chess', art: 'ember', files: certs.filter((c) => /chess/i.test(c.src)).map((c) => ({ name: /chesscom/.test(c.src) ? 'My Chess.com profile' : 'MSSD team champion', meta: /chesscom/.test(c.src) ? 'Rapid 1833 · top 0.6%' : 'Apr 2026', image: at(c.src), href: at(c.src) })) },
   { label: 'Taiwan exchange', art: 'dusk', files: certs.filter((c) => /taiwan/i.test(c.src)).map((c) => ({ name: 'Certificate of participation', meta: 'Apr to Jun 2023', image: at(c.src), href: at(c.src) })) },
 ].filter((f) => f.files.length) : [];
 ---
